@@ -171,7 +171,7 @@ However, when the user requests the page /Home, in reality javascript will appen
 The @ character identifies a controller.<br /><br />
 
 ### IMPORTANT: 
-Every single request that fails to identify a controller (meaning it does not use the **@** character) will be server by default with the file **/index.html**.<br /><br />
+Every single request that fails to identify a controller (meaning it does not use the **@** character) will be served by default with the file **/index.html**.<br /><br />
 
 # SOME JAVASCRIPT FUNCTIONS/CLASSES
 There's mainly one core function on the client side which needs some attention in this tutorial.
