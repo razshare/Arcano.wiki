@@ -5,13 +5,90 @@
 4. Create your project
 5. Add **JavaHttpServer.jar** to your project
 6. Import javahttpserver.JHS<br />
-![](http://i.imgur.com/CeobK9j.png)
+```java
+import javahttpserver.JHS;
+```
 7. Import javahttpserver.JavaHttpServer<br />
-![](http://i.imgur.com/KtRak4J.png)
+```java
+import javahttpserver.JavaHttpServer;
+```
 8. Define your **domain name**, your **http controllers** package, and your **websocket controllers** package<br />
-![](http://i.imgur.com/g2aH7X0.png)
+```java
+public static void main(String[] args) throws IOException, NoSuchAlgorithmException, ClassNotFoundException, SQLException {
+        /*
+            DOMAIN_NAME is your webserver domain.
+        
+            You can set this to 127.0.0.1 if you wish not to 
+            make your server public yet.
+        
+            You can set this to 0.0.0.0 if you wish to allow 
+            all ip addresses to access this server.
+        */
+        JHS.DOMAIN_NAME = "127.0.0.1";
+        /*
+            HTTP_CONTROLLER_PACKAGE_NAME defines in which package 
+            the server will be looking for the http controllers.
+        
+            Controllers, as in Model View Controller (MVC), 
+            are the classes which will interact directly with your clients.
+        
+            So if your package name is "testserver", then it means you should point
+            this variable to "testserver.Controller.Http"
+        */
+        JHS.HTTP_CONTROLLER_PACKAGE_NAME = "glorepwebserver.Controller.Http";
+        /*
+            WS_CONTROLLER_PACKAGE_NAME defines in which package 
+            the server will be looking for the web socket controllers.
+        
+            So if your package name is "testserver", then it means you should point
+            this variable to "testserver.Controller.WebSocket"
+        */
+        JHS.WS_CONTROLLER_PACKAGE_NAME = "glorepwebserver.Controller.WebSocket";
+        /*
+            NOTE: Obviously you can choose to store your controllers anywhere you want.
+            e.g: 
+                JHS.HTTP_CONTROLLER_PACKAGE_NAME = "testserver.CatController.Meow";
+                
+            For this tutorial, however, we'll stick to the default values.
+        */
+
+```
 9. Pass args to the listener<br />
-![](http://i.imgur.com/laAGEob.png)<br /><br />
+```java
+/*
+            #If you wish to test your server outside the terminal 
+            #using an autocompiler, like the ones provided by some IDEs, 
+            #like netbeans and eclipse
+            #you can allways create a custom String[4] and set
+            #each value manually and pass it to the listener directly.
+            #Like so:
+            
+            String[] tmp = new String[4];
+
+            
+            tmp[0] = "C:/Users/Razvan/Desktop/www";
+        
+            #If your intend to enable Secure Sockets, thus allowing HTTPS requests
+            #you might want to set this to port "443"
+            tmp[1] = "80";
+            
+            #This variable is the location of your secure certificate.
+            #You can set the last two arguments if you want your server to listen for
+            #HTTPS and WSS (WebSocket Secure) requests.
+            tmp[2] = "/home/test_user/elk.test.net.jks";
+            
+            #This is the password of your certificate.
+            #You set this when you create your certificate, so you better remember it!
+            tmp[3] = "elktest";
+            
+            
+            JavaHttpServer.listen(tmp);
+        */
+        
+        JavaHttpServer.listen(args);
+   }
+```
+<br /><br />
 ### The 4 arguments
 The listener expects 1,2, or 4 arguments.<br /><br />
 
@@ -37,7 +114,50 @@ We'll now create a welcome page for our new website.<br />
 `<p>welcome</p>`
 2. Create a new class **testserver.Controller.Http.Home**, and serve the client with the **main.html** file.<br />
 Like so:<br />
-![](http://i.imgur.com/d0VHR8Q.png)
+```java
+package testserver.Controller.Http;
+
+import com.google.gson.JsonObject;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javahttpserver.Http.HttpEvent;
+import javahttpserver.Http.HttpInterface;
+
+
+public class Home implements HttpInterface{
+
+    /**
+     *
+     * @param e
+     * @param args
+     * @param post
+     * @throws IOException
+     */
+    @Override
+    public void main(HttpEvent e, ArrayList<String> args,JsonObject post)   {
+        //Check if the request has been made through GET method
+        if(e.getClientHeader().get("Method").equals("GET")){
+            //No need to set the content type to html because 
+            //javascript will parse the content as plain text anyway (more on this later)
+            //e.setContentType("text/html");
+            try {
+                //send the file to the client
+                e.sendFileContents("/view/Home/main.html");
+            } catch (IOException ex) {
+                Logger.getLogger(Home.class.getName()).log(Level.SEVERE, null, ex);
+            }
+        }else{
+            //Respond with 404
+            e.setHeaderField("Status", "HTTP/1.1 404 Not Found");
+            e.flushHeaders();
+        }
+    }
+    
+}
+
+```
 
 3. Done. Your page is ready, you can visit it at _mydomain.com_**/Home**.
 
