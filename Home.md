@@ -35,7 +35,7 @@ public static void main(String[] args) throws IOException, NoSuchAlgorithmExcept
             So if your package name is "testserver", then it means you should point
             this variable to "testserver.Controller.Http"
         */
-        JHS.HTTP_CONTROLLER_PACKAGE_NAME = "glorepwebserver.Controller.Http";
+        JHS.HTTP_CONTROLLER_PACKAGE_NAME = "testserver.Controller.Http";
         /*
             WS_CONTROLLER_PACKAGE_NAME defines in which package 
             the server will be looking for the web socket controllers.
@@ -43,7 +43,7 @@ public static void main(String[] args) throws IOException, NoSuchAlgorithmExcept
             So if your package name is "testserver", then it means you should point
             this variable to "testserver.Controller.WebSocket"
         */
-        JHS.WS_CONTROLLER_PACKAGE_NAME = "glorepwebserver.Controller.WebSocket";
+        JHS.WS_CONTROLLER_PACKAGE_NAME = "testserver.Controller.WebSocket";
         /*
             NOTE: Obviously you can choose to store your controllers anywhere you want.
             e.g: 
