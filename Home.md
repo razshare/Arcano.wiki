@@ -204,21 +204,21 @@ The **HttpEvent e** object is provided by every method of any controller.<br />
 It offers a few methods which allows the programmer to respond to the client in different ways.
 <br />
 
-### void e.send(String value)
+### void send(String value)
 ```java
 e.send("hello world");
 ```
 This method simply puts the _value_ into the buffer which will later be sent to the client.
 
 
-### void e.sendFileContents(String filename)
+### void sendFileContents(String filename)
 ```java
 e.sendFileContents("/files/cat.jpg");
 ```
 This method simply puts the contents of the file called _filename_ into the buffer which will later be send to the client.<br />
 You still need to set the headers of the response correctly, for exanple you might want to set the **Content-Type** field of your header correctly before sending the file.
 
-### void e.setContentType(String type)
+### void setContentType(String type)
 ```java
 e.setContentType("text/html");
 ```
