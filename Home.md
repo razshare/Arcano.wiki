@@ -103,7 +103,7 @@ If all 4 arguments are provided the server will start listening on the provided 
 10. Compile your project to JAR<br />
 11. [Download JavaHttpServerPublic](https://github.com/tncrazvan/JavaHttpServerPublic)<br />
 12. Execute your server and feed it the directory which contains the JavaHttpServerPublic source code.<br />
-`java -jar TestServer.jar /home/test_user/JavaHttpServerPublic 80`
+`java -jar TestServer.jar /home/test_user/JavaHttpServerPublic 80`<br />
 13. Done. Test your webserver.
 
 ***
