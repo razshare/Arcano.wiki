@@ -186,7 +186,7 @@ e.run();
 This class will create by default a XHR using the GET method (if not specified).<br />
 _**uri:**_ defines the requested resource. In this case it asks for a controller called **Home**<br />
 _**success:**_ is a callback function which returns a _result_ value. The _result_ value is the message sent by the server.<br />
-_**other:**_ this object stores the callback functions of other listener, like **uploadProgress** to keep track of the sent data, or **uploadComplete** to know exactly when the request is done sending the data.<br />
+_**other:**_ this object stores the callback functions of other listeners, like **uploadProgress** to keep track of the sent data, or **uploadComplete** to know exactly when the request is done sending the data.<br />
 _**type:**_ defines the method<br />
 _**data:**_ is an object which will be sent to the server **if the specified method is POST**.
 
