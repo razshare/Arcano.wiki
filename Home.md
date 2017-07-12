@@ -68,7 +68,7 @@ public static void main(String[] args) throws IOException, NoSuchAlgorithmExcept
             
             tmp[0] = "/Home/test_user/JavaHttpServerPublic";
         
-            #If your intend to enable Secure Sockets, thus allowing HTTPS requests
+            #If you intend to enable Secure Sockets, thus allowing HTTPS requests
             #you might want to set this to port "443"
             tmp[1] = "80";
             
