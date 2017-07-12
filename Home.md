@@ -2,7 +2,7 @@
 1. [Download the source code](https://github.com/tncrazvan/JavaHttpServer) and create a new project using it
 2. [Download](https://repo1.maven.org/maven2/com/google/code/gson/gson/2.8.1/gson-2.8.1.jar) and add **gson-2.8.1.jar**(or greater) to the project
 3. Compile as JAR
-4. Create your project
+4. Create YOUR project
 5. Add **JavaHttpServer.jar** to your project
 6. Import javahttpserver.JHS<br />
 ```java
